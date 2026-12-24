@@ -1,0 +1,26 @@
+﻿Qty,Value,Footprint,References,Note
+1,47uF 16V,CP_Radial_D5.0mm_P2.50mm,C1,до 11 mm висок; вдясно от радара до JP1
+1,100nF,C_Disc_D5.0mm_W2.5mm_P5.00mm,C2,отчасти под радара; височина ≤ 7 mm
+1,10uF 16V,CP_Radial_D5.0mm_P2.50mm,C5,до 11 mm висок; под J3 до левия ръб
+1,1N4007,D_DO-41_SOD81_P7.62mm_Horizontal,D2,гасящ диод на бобината
+1,T500mA 250V 5x20 in PTF/15B,Fuseholder_5x20mm_PTF15B_P22.6mm,F1,"основа PTF/15B (Elimex 44857 / Stelvio, Würth, Littelfuse 0PTF0015P), стъпка 22,6 mm; + стъклен предпазител 5×20 T500mA 250 V"
+4,M3 nylon,MountingHole_3.2mm_M3_Compact,H1 H2 H3 H4,найлонови винтове M3 и дистанционни (H3/H4 са до 230 V мед – само найлон!)
+1,230VAC IN N/L,"TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",J1,"вход 230 V: 1 = N, 2 = L"
+1,Waveshare HMMD,HMMD_Radar_Socketed,J2,"женско гнездо 1×5, 2,54 mm, 8,5 mm (радарът се вади)"
+1,I2C (Gravity PH2.0),JST_PH_B4B-PH-K_1x04_P2.00mm_Vertical_Pad1.4mm,J3,"Gravity I2C: 1 3V3, 2 GND, 3 SCL, 4 SDA"
+1,230VAC OUT L'/N,"TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",J4,"изход 230 V: 1 = L' (от NO), 2 = N"
+1,USB 5V +/-,SolderWire-0.5sqmm_1x02_P4.6mm_D0.9mm_OD2.1mm,J5,"външна USB букса 5 V към +5V_PSU (реле, XIAO, радар); при USB JP1 е изваден"
+1,JP 5V PS1,PinHeader_1x02_P2.54mm_Vertical_Pad1.8,JP1,"мъжки 2 пина 2,54 mm (остров 1,8 mm); поставен = 5 V от PS1, изваден = 5 V само от J5"
+1,Finder 36.11.9.005.4011,Relay_SPDT_Finder_36.11,K1,"SPDT 10 A, бобина 5 V DC / 70 Ω / 72 mA (не 12 V!)"
+1,AD3W-HT 5V 0.7A,AD3W-HT_Horizontal,PS1,"легнал на щифтове 2,54 mm"
+1,BC337-40,TO-92_Inline_Wide,Q1,"NPN TO-92, C-B-E"
+1,100k,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,R1,под радара
+1,1k,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,R2,базов резистор
+1,10k,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,R3,база–емитер (релето е изключено при рестарт)
+1,XIAO ESP32-C3/C5/C6/S3,XIAO_Socketed,U1,"2 × женско гнездо 1×7, 2,54 mm, 8,5 mm (XIAO се вади за програмиране)"
+2,"Женско гнездо 1×7, 2,54 mm, 8,5 mm",(в U1),U1,за XIAO; запояват се в платката
+1,"Женско гнездо 1×5, 2,54 mm, 8,5 mm",(в J2),J2,за радара HMMD
+2,"Мъжки щифтове 1×7, 2,54 mm",—,U1,запояват се към XIAO
+1,"Джъмпер (шунт) 2,54 mm",—,JP1,
+1,Стъклен предпазител 5×20 mm T500mA 250 V,—,F1,"бавен (T), в основата PTF/15B"
+4,Винт M3 найлон + дистанционна найлон,—,H1–H4,

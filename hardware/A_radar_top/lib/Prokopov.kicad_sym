@@ -1,0 +1,1955 @@
+(kicad_symbol_lib
+  (version 20220914)
+  (generator kicad_symbol_editor)
+  (symbol "Waveshare_ESP32-S3-DEV-KIT-N16R8"
+    (pin_names (offset 1.016))
+    (in_bom yes)
+    (on_board yes)
+    (property "Reference" "U"
+      (at -17.78 31.75 0)
+      (effects
+        (font (size 1.27 1.27))
+        (justify left)))
+    (property "Value" "Waveshare_ESP32-S3-DEV-KIT-N16R8"
+      (at -17.78 -31.75 0)
+      (effects
+        (font (size 1.27 1.27))
+        (justify left)))
+    (property "Footprint" "Prokopov:Waveshare_ESP32-S3-DEV-KIT_Socket"
+      (at 0 0 0)
+      (effects
+        (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "https://docs.waveshare.com/ESP32-S3-DEV-KIT-N8R8"
+      (at 0 0 0)
+      (effects
+        (font (size 1.27 1.27)) hide))
+    (property "ki_keywords" "ESP32-S3 WROOM-1 Waveshare DevKit N16R8 N8R8"
+      (at 0 0 0)
+      (effects
+        (font (size 1.27 1.27)) hide))
+    (property "ki_description" "Waveshare ESP32-S3-DEV-KIT-N16R8 (ESP32-S3-WROOM-1, 16MB flash, 8MB octal PSRAM). Pinout identical to ESP32-S3-DevKitC-1. Strapping: GPIO0/3/45/46. GPIO35-37 used by PSRAM. Onboard WS2812 on GPIO38."
+      (at 0 0 0)
+      (effects
+        (font (size 1.27 1.27)) hide))
+    (property "ki_fp_filters" "Waveshare*ESP32*S3*"
+      (at 0 0 0)
+      (effects
+        (font (size 1.27 1.27)) hide))
+    (symbol "Waveshare_ESP32-S3-DEV-KIT-N16R8_0_1"
+      (rectangle
+        (start -17.78 29.21)
+        (end 17.78 -29.21)
+        (stroke (width 0.254) (type default))
+        (fill (type background)))
+      (text "ANTENNA"
+        (at 0 26.67 0)
+        (effects
+          (font (size 1 1))))
+      (text "USB-C"
+        (at 0 -26.67 0)
+        (effects
+          (font (size 1 1)))))
+    (symbol "Waveshare_ESP32-S3-DEV-KIT-N16R8_1_1"
+      (pin power_out line
+        (at -20.32 26.67 0)
+        (length 2.54)
+        (name "3V3"
+          (effects
+            (font (size 1.27 1.27))))
+        (number "1"
+          (effects
+            (font (size 1.27 1.27)))))
+      (pin passive line
+        (at -20.32 24.13 0)
+        (length 2.54)
+        (name "3V3"
+          (effects
+            (font (size 1.27 1.27))))
+        (number "2"
+          (effects
+            (font (size 1.27 1.27)))))
+      (pin input line
+        (at -20.32 21.59 0)
+        (length 2.54)
+        (name "RST"
+          (effects
+            (font (size 1.27 1.27))))
+        (number "3"
+          (effects
+            (font (size 1.27 1.27)))))
+      (pin bidirectional line
+        (at -20.32 19.05 0)
+        (length 2.54)
+        (name "GPIO4"
+          (effects
+            (font (size 1.27 1.27))))
+        (number "4"
+          (effects
+            (font (size 1.27 1.27)))))
+      (pin bidirectional line
+        (at -20.32 16.51 0)
+        (length 2.54)
+        (name "GPIO5"
+          (effects
+            (font (size 1.27 1.27))))
+        (number "5"
+          (effects
+            (font (size 1.27 1.27)))))
+      (pin bidirectional line
+        (at -20.32 13.97 0)
+        (length 2.54)
+        (name "GPIO6"
+          (effects
+            (font (size 1.27 1.27))))
+        (number "6"
+          (effects
+            (font (size 1.27 1.27)))))
+      (pin bidirectional line
+        (at -20.32 11.43 0)
+        (length 2.54)
+        (name "GPIO7"
+          (effects
+            (font (size 1.27 1.27))))
+        (number "7"
+          (effects
+            (font (size 1.27 1.27)))))
+      (pin bidirectional line
+        (at -20.32 8.89 0)
+        (length 2.54)
+        (name "GPIO15"
+          (effects
+            (font (size 1.27 1.27))))
+        (number "8"
+          (effects
+            (font (size 1.27 1.27)))))
+      (pin bidirectional line
+        (at -20.32 6.35 0)
+        (length 2.54)
+        (name "GPIO16"
+          (effects
+            (font (size 1.27 1.27))))
+        (number "9"
+          (effects
+            (font (size 1.27 1.27)))))
+      (pin bidirectional line
+        (at -20.32 3.81 0)
+        (length 2.54)
+        (name "GPIO17"
+          (effects
+            (font (size 1.27 1.27))))
+        (number "10"
+          (effects
+            (font (size 1.27 1.27)))))
+      (pin bidirectional line
+        (at -20.32 1.27 0)
+        (length 2.54)
+        (name "GPIO18"
+          (effects
+            (font (size 1.27 1.27))))
+        (number "11"
+          (effects
+            (font (size 1.27 1.27)))))
+      (pin bidirectional line
+        (at -20.32 -1.27 0)
+        (length 2.54)
+        (name "GPIO8"
+          (effects
+            (font (size 1.27 1.27))))
+        (number "12"
+          (effects
+            (font (size 1.27 1.27)))))
+      (pin bidirectional line
+        (at -20.32 -3.81 0)
+        (length 2.54)
+        (name "GPIO3"
+          (effects
+            (font (size 1.27 1.27))))
+        (number "13"
+          (effects
+            (font (size 1.27 1.27)))))
+      (pin bidirectional line
+        (at -20.32 -6.35 0)
+        (length 2.54)
+        (name "GPIO46"
+          (effects
+            (font (size 1.27 1.27))))
+        (number "14"
+          (effects
+            (font (size 1.27 1.27)))))
+      (pin bidirectional line
+        (at -20.32 -8.89 0)
+        (length 2.54)
+        (name "GPIO9"
+          (effects
+            (font (size 1.27 1.27))))
+        (number "15"
+          (effects
+            (font (size 1.27 1.27)))))
+      (pin bidirectional line
+        (at -20.32 -11.43 0)
+        (length 2.54)
+        (name "GPIO10"
+          (effects
+            (font (size 1.27 1.27))))
+        (number "16"
+          (effects
+            (font (size 1.27 1.27)))))
+      (pin bidirectional line
+        (at -20.32 -13.97 0)
+        (length 2.54)
+        (name "GPIO11"
+          (effects
+            (font (size 1.27 1.27))))
+        (number "17"
+          (effects
+            (font (size 1.27 1.27)))))
+      (pin bidirectional line
+        (at -20.32 -16.51 0)
+        (length 2.54)
+        (name "GPIO12"
+          (effects
+            (font (size 1.27 1.27))))
+        (number "18"
+          (effects
+            (font (size 1.27 1.27)))))
+      (pin bidirectional line
+        (at -20.32 -19.05 0)
+        (length 2.54)
+        (name "GPIO13"
+          (effects
+            (font (size 1.27 1.27))))
+        (number "19"
+          (effects
+            (font (size 1.27 1.27)))))
+      (pin bidirectional line
+        (at -20.32 -21.59 0)
+        (length 2.54)
+        (name "GPIO14"
+          (effects
+            (font (size 1.27 1.27))))
+        (number "20"
+          (effects
+            (font (size 1.27 1.27)))))
+      (pin power_in line
+        (at -20.32 -24.13 0)
+        (length 2.54)
+        (name "5V"
+          (effects
+            (font (size 1.27 1.27))))
+        (number "21"
+          (effects
+            (font (size 1.27 1.27)))))
+      (pin power_in line
+        (at -20.32 -26.67 0)
+        (length 2.54)
+        (name "GND"
+          (effects
+            (font (size 1.27 1.27))))
+        (number "22"
+          (effects
+            (font (size 1.27 1.27)))))
+      (pin passive line
+        (at 20.32 26.67 180)
+        (length 2.54)
+        (name "GND"
+          (effects
+            (font (size 1.27 1.27))))
+        (number "44"
+          (effects
+            (font (size 1.27 1.27)))))
+      (pin bidirectional line
+        (at 20.32 24.13 180)
+        (length 2.54)
+        (name "GPIO43/TX"
+          (effects
+            (font (size 1.27 1.27))))
+        (number "43"
+          (effects
+            (font (size 1.27 1.27)))))
+      (pin bidirectional line
+        (at 20.32 21.59 180)
+        (length 2.54)
+        (name "GPIO44/RX"
+          (effects
+            (font (size 1.27 1.27))))
+        (number "42"
+          (effects
+            (font (size 1.27 1.27)))))
+      (pin bidirectional line
+        (at 20.32 19.05 180)
+        (length 2.54)
+        (name "GPIO1"
+          (effects
+            (font (size 1.27 1.27))))
+        (number "41"
+          (effects
+            (font (size 1.27 1.27)))))
+      (pin bidirectional line
+        (at 20.32 16.51 180)
+        (length 2.54)
+        (name "GPIO2"
+          (effects
+            (font (size 1.27 1.27))))
+        (number "40"
+          (effects
+            (font (size 1.27 1.27)))))
+      (pin bidirectional line
+        (at 20.32 13.97 180)
+        (length 2.54)
+        (name "GPIO42"
+          (effects
+            (font (size 1.27 1.27))))
+        (number "39"
+          (effects
+            (font (size 1.27 1.27)))))
+      (pin bidirectional line
+        (at 20.32 11.43 180)
+        (length 2.54)
+        (name "GPIO41"
+          (effects
+            (font (size 1.27 1.27))))
+        (number "38"
+          (effects
+            (font (size 1.27 1.27)))))
+      (pin bidirectional line
+        (at 20.32 8.89 180)
+        (length 2.54)
+        (name "GPIO40"
+          (effects
+            (font (size 1.27 1.27))))
+        (number "37"
+          (effects
+            (font (size 1.27 1.27)))))
+      (pin bidirectional line
+        (at 20.32 6.35 180)
+        (length 2.54)
+        (name "GPIO39"
+          (effects
+            (font (size 1.27 1.27))))
+        (number "36"
+          (effects
+            (font (size 1.27 1.27)))))
+      (pin bidirectional line
+        (at 20.32 3.81 180)
+        (length 2.54)
+        (name "GPIO38/RGB"
+          (effects
+            (font (size 1.27 1.27))))
+        (number "35"
+          (effects
+            (font (size 1.27 1.27)))))
+      (pin bidirectional line
+        (at 20.32 1.27 180)
+        (length 2.54)
+        (name "GPIO37"
+          (effects
+            (font (size 1.27 1.27))))
+        (number "34"
+          (effects
+            (font (size 1.27 1.27)))))
+      (pin bidirectional line
+        (at 20.32 -1.27 180)
+        (length 2.54)
+        (name "GPIO36"
+          (effects
+            (font (size 1.27 1.27))))
+        (number "33"
+          (effects
+            (font (size 1.27 1.27)))))
+      (pin bidirectional line
+        (at 20.32 -3.81 180)
+        (length 2.54)
+        (name "GPIO35"
+          (effects
+            (font (size 1.27 1.27))))
+        (number "32"
+          (effects
+            (font (size 1.27 1.27)))))
+      (pin bidirectional line
+        (at 20.32 -6.35 180)
+        (length 2.54)
+        (name "GPIO0"
+          (effects
+            (font (size 1.27 1.27))))
+        (number "31"
+          (effects
+            (font (size 1.27 1.27)))))
+      (pin bidirectional line
+        (at 20.32 -8.89 180)
+        (length 2.54)
+        (name "GPIO45"
+          (effects
+            (font (size 1.27 1.27))))
+        (number "30"
+          (effects
+            (font (size 1.27 1.27)))))
+      (pin bidirectional line
+        (at 20.32 -11.43 180)
+        (length 2.54)
+        (name "GPIO48"
+          (effects
+            (font (size 1.27 1.27))))
+        (number "29"
+          (effects
+            (font (size 1.27 1.27)))))
+      (pin bidirectional line
+        (at 20.32 -13.97 180)
+        (length 2.54)
+        (name "GPIO47"
+          (effects
+            (font (size 1.27 1.27))))
+        (number "28"
+          (effects
+            (font (size 1.27 1.27)))))
+      (pin bidirectional line
+        (at 20.32 -16.51 180)
+        (length 2.54)
+        (name "GPIO21"
+          (effects
+            (font (size 1.27 1.27))))
+        (number "27"
+          (effects
+            (font (size 1.27 1.27)))))
+      (pin bidirectional line
+        (at 20.32 -19.05 180)
+        (length 2.54)
+        (name "GPIO20/USB_D+"
+          (effects
+            (font (size 1.27 1.27))))
+        (number "26"
+          (effects
+            (font (size 1.27 1.27)))))
+      (pin bidirectional line
+        (at 20.32 -21.59 180)
+        (length 2.54)
+        (name "GPIO19/USB_D-"
+          (effects
+            (font (size 1.27 1.27))))
+        (number "25"
+          (effects
+            (font (size 1.27 1.27)))))
+      (pin passive line
+        (at 20.32 -24.13 180)
+        (length 2.54)
+        (name "GND"
+          (effects
+            (font (size 1.27 1.27))))
+        (number "24"
+          (effects
+            (font (size 1.27 1.27)))))
+      (pin passive line
+        (at 20.32 -26.67 180)
+        (length 2.54)
+        (name "GND"
+          (effects
+            (font (size 1.27 1.27))))
+        (number "23"
+          (effects
+            (font (size 1.27 1.27)))))))
+  (symbol "LTV-847"
+    (pin_names (offset 1.016) hide)
+    (in_bom yes)
+    (on_board yes)
+    (property "Reference" "U"
+      (at -5.08 5.08 0)
+      (effects
+        (font (size 1.27 1.27))
+        (justify left)))
+    (property "Value" "LTV-847"
+      (at 0 5.08 0)
+      (effects
+        (font (size 1.27 1.27))
+        (justify left)))
+    (property "Footprint" "Package_DIP:DIP-16_W7.62mm_Socket"
+      (at -5.08 -5.08 0)
+      (effects
+        (font (size 1.27 1.27) italic)
+        (justify left) hide))
+    (property "Datasheet" "https://optoelectronics.liteon.com/upload/download/DS-70-96-0016/LTV-8X7%20series.PDF"
+      (at 0 0 0)
+      (effects
+        (font (size 1.27 1.27))
+        (justify left) hide))
+    (property "ki_keywords" "NPN DC Quad Optocoupler"
+      (at 0 0 0)
+      (effects
+        (font (size 1.27 1.27)) hide))
+    (property "ki_description" "Quad optocoupler LTV-847, DIP-16. Ch1: A1 K2 E15 C16; Ch2: A3 K4 E13 C14; Ch3: A5 K6 E11 C12; Ch4: A7 K8 E9 C10. VCEO 35 V, CTR >= 50 %"
+      (at 0 0 0)
+      (effects
+        (font (size 1.27 1.27)) hide))
+    (property "ki_fp_filters" "DIP*W7.62mm*"
+      (at 0 0 0)
+      (effects
+        (font (size 1.27 1.27)) hide))
+    (symbol "LTV-847_0_1"
+      (rectangle
+        (start -5.08 3.81)
+        (end 5.08 -3.81)
+        (stroke (width 0.254) (type default))
+        (fill (type background)))
+      (polyline
+        (pts (xy -3.175 -0.635) (xy -1.905 -0.635))
+        (stroke (width 0.254) (type default))
+        (fill (type none)))
+      (polyline
+        (pts (xy 2.54 0.635) (xy 4.445 2.54))
+        (stroke (width 0) (type default))
+        (fill (type none)))
+      (polyline
+        (pts (xy 4.445 -2.54) (xy 2.54 -0.635))
+        (stroke (width 0) (type default))
+        (fill (type outline)))
+      (polyline
+        (pts (xy 4.445 -2.54) (xy 5.08 -2.54))
+        (stroke (width 0) (type default))
+        (fill (type none)))
+      (polyline
+        (pts (xy 4.445 2.54) (xy 5.08 2.54))
+        (stroke (width 0) (type default))
+        (fill (type none)))
+      (polyline
+        (pts (xy -2.54 -0.635) (xy -2.54 -2.54) (xy -5.08 -2.54))
+        (stroke (width 0) (type default))
+        (fill (type none)))
+      (polyline
+        (pts (xy 2.54 1.905) (xy 2.54 -1.905) (xy 2.54 -1.905))
+        (stroke (width 0.508) (type default))
+        (fill (type none)))
+      (polyline
+        (pts
+          (xy -5.08 2.54)
+          (xy -2.54 2.54)
+          (xy -2.54 -1.27)
+          (xy -2.54 0.635))
+        (stroke (width 0) (type default))
+        (fill (type none)))
+      (polyline
+        (pts
+          (xy -2.54 -0.635)
+          (xy -3.175 0.635)
+          (xy -1.905 0.635)
+          (xy -2.54 -0.635))
+        (stroke (width 0.254) (type default))
+        (fill (type none)))
+      (polyline
+        (pts
+          (xy -0.508 -0.508)
+          (xy 0.762 -0.508)
+          (xy 0.381 -0.635)
+          (xy 0.381 -0.381)
+          (xy 0.762 -0.508))
+        (stroke (width 0) (type default))
+        (fill (type none)))
+      (polyline
+        (pts
+          (xy -0.508 0.508)
+          (xy 0.762 0.508)
+          (xy 0.381 0.381)
+          (xy 0.381 0.635)
+          (xy 0.762 0.508))
+        (stroke (width 0) (type default))
+        (fill (type none)))
+      (polyline
+        (pts
+          (xy 3.048 -1.651)
+          (xy 3.556 -1.143)
+          (xy 4.064 -2.159)
+          (xy 3.048 -1.651)
+          (xy 3.048 -1.651))
+        (stroke (width 0) (type default))
+        (fill (type outline))))
+    (symbol "LTV-847_1_1"
+      (pin passive line
+        (at -7.62 2.54 0)
+        (length 2.54)
+        (name "A"
+          (effects
+            (font (size 1.27 1.27))))
+        (number "1"
+          (effects
+            (font (size 1.27 1.27)))))
+      (pin passive line
+        (at 7.62 -2.54 180)
+        (length 2.54)
+        (name "E"
+          (effects
+            (font (size 1.27 1.27))))
+        (number "15"
+          (effects
+            (font (size 1.27 1.27)))))
+      (pin passive line
+        (at 7.62 2.54 180)
+        (length 2.54)
+        (name "C"
+          (effects
+            (font (size 1.27 1.27))))
+        (number "16"
+          (effects
+            (font (size 1.27 1.27)))))
+      (pin passive line
+        (at -7.62 -2.54 0)
+        (length 2.54)
+        (name "K"
+          (effects
+            (font (size 1.27 1.27))))
+        (number "2"
+          (effects
+            (font (size 1.27 1.27))))))
+    (symbol "LTV-847_2_1"
+      (pin passive line
+        (at 7.62 -2.54 180)
+        (length 2.54)
+        (name "E"
+          (effects
+            (font (size 1.27 1.27))))
+        (number "13"
+          (effects
+            (font (size 1.27 1.27)))))
+      (pin passive line
+        (at 7.62 2.54 180)
+        (length 2.54)
+        (name "C"
+          (effects
+            (font (size 1.27 1.27))))
+        (number "14"
+          (effects
+            (font (size 1.27 1.27)))))
+      (pin passive line
+        (at -7.62 2.54 0)
+        (length 2.54)
+        (name "A"
+          (effects
+            (font (size 1.27 1.27))))
+        (number "3"
+          (effects
+            (font (size 1.27 1.27)))))
+      (pin passive line
+        (at -7.62 -2.54 0)
+        (length 2.54)
+        (name "K"
+          (effects
+            (font (size 1.27 1.27))))
+        (number "4"
+          (effects
+            (font (size 1.27 1.27))))))
+    (symbol "LTV-847_3_1"
+      (pin passive line
+        (at 7.62 -2.54 180)
+        (length 2.54)
+        (name "E"
+          (effects
+            (font (size 1.27 1.27))))
+        (number "11"
+          (effects
+            (font (size 1.27 1.27)))))
+      (pin passive line
+        (at 7.62 2.54 180)
+        (length 2.54)
+        (name "C"
+          (effects
+            (font (size 1.27 1.27))))
+        (number "12"
+          (effects
+            (font (size 1.27 1.27)))))
+      (pin passive line
+        (at -7.62 2.54 0)
+        (length 2.54)
+        (name "A"
+          (effects
+            (font (size 1.27 1.27))))
+        (number "5"
+          (effects
+            (font (size 1.27 1.27)))))
+      (pin passive line
+        (at -7.62 -2.54 0)
+        (length 2.54)
+        (name "K"
+          (effects
+            (font (size 1.27 1.27))))
+        (number "6"
+          (effects
+            (font (size 1.27 1.27))))))
+    (symbol "LTV-847_4_1"
+      (pin passive line
+        (at 7.62 2.54 180)
+        (length 2.54)
+        (name "C"
+          (effects
+            (font (size 1.27 1.27))))
+        (number "10"
+          (effects
+            (font (size 1.27 1.27)))))
+      (pin passive line
+        (at -7.62 2.54 0)
+        (length 2.54)
+        (name "A"
+          (effects
+            (font (size 1.27 1.27))))
+        (number "7"
+          (effects
+            (font (size 1.27 1.27)))))
+      (pin passive line
+        (at -7.62 -2.54 0)
+        (length 2.54)
+        (name "K"
+          (effects
+            (font (size 1.27 1.27))))
+        (number "8"
+          (effects
+            (font (size 1.27 1.27)))))
+      (pin passive line
+        (at 7.62 -2.54 180)
+        (length 2.54)
+        (name "E"
+          (effects
+            (font (size 1.27 1.27))))
+        (number "9"
+          (effects
+            (font (size 1.27 1.27)))))))
+  (symbol "LTV-847_Full"
+    (pin_names (offset 1.016) hide)
+    (in_bom yes)
+    (on_board yes)
+    (property "Reference" "U"
+      (at -6.35 22.86 0)
+      (effects
+        (font (size 1.27 1.27))
+        (justify left)))
+    (property "Value" "LTV-847"
+      (at -6.35 -21.59 0)
+      (effects
+        (font (size 1.27 1.27))
+        (justify left)))
+    (property "Footprint" "Package_DIP:DIP-16_W7.62mm_Socket"
+      (at -5.08 -5.08 0)
+      (effects
+        (font (size 1.27 1.27) italic)
+        (justify left) hide))
+    (property "Datasheet" "https://optoelectronics.liteon.com/upload/download/DS-70-96-0016/LTV-8X7%20series.PDF"
+      (at 0 0 0)
+      (effects
+        (font (size 1.27 1.27))
+        (justify left) hide))
+    (property "ki_keywords" "NPN DC Quad Optocoupler"
+      (at 0 0 0)
+      (effects
+        (font (size 1.27 1.27)) hide))
+    (property "ki_description" "Quad optocoupler LTV-847, DIP-16. Ch1: A1 K2 E15 C16; Ch2: A3 K4 E13 C14; Ch3: A5 K6 E11 C12; Ch4: A7 K8 E9 C10. VCEO 35 V, CTR >= 50 %"
+      (at 0 0 0)
+      (effects
+        (font (size 1.27 1.27)) hide))
+    (property "ki_fp_filters" "DIP*W7.62mm*"
+      (at 0 0 0)
+      (effects
+        (font (size 1.27 1.27)) hide))
+    (symbol "LTV-847_Full_0_1"
+      (rectangle
+        (start -5.08 19.05)
+        (end 5.08 11.43)
+        (stroke (width 0.254) (type default))
+        (fill (type background)))
+      (polyline
+        (pts (xy -3.175 14.605) (xy -1.905 14.605))
+        (stroke (width 0.254) (type default))
+        (fill (type none)))
+      (polyline
+        (pts (xy 2.54 15.875) (xy 4.445 17.78))
+        (stroke (width 0) (type default))
+        (fill (type none)))
+      (polyline
+        (pts (xy 4.445 12.7) (xy 2.54 14.605))
+        (stroke (width 0) (type default))
+        (fill (type outline)))
+      (polyline
+        (pts (xy 4.445 12.7) (xy 5.08 12.7))
+        (stroke (width 0) (type default))
+        (fill (type none)))
+      (polyline
+        (pts (xy 4.445 17.78) (xy 5.08 17.78))
+        (stroke (width 0) (type default))
+        (fill (type none)))
+      (polyline
+        (pts (xy -2.54 14.605) (xy -2.54 12.7) (xy -5.08 12.7))
+        (stroke (width 0) (type default))
+        (fill (type none)))
+      (polyline
+        (pts (xy 2.54 17.145) (xy 2.54 13.335) (xy 2.54 13.335))
+        (stroke (width 0.508) (type default))
+        (fill (type none)))
+      (polyline
+        (pts
+          (xy -5.08 17.78)
+          (xy -2.54 17.78)
+          (xy -2.54 13.97)
+          (xy -2.54 15.875))
+        (stroke (width 0) (type default))
+        (fill (type none)))
+      (polyline
+        (pts
+          (xy -2.54 14.605)
+          (xy -3.175 15.875)
+          (xy -1.905 15.875)
+          (xy -2.54 14.605))
+        (stroke (width 0.254) (type default))
+        (fill (type none)))
+      (polyline
+        (pts
+          (xy -0.508 14.732)
+          (xy 0.762 14.732)
+          (xy 0.381 14.605)
+          (xy 0.381 14.859)
+          (xy 0.762 14.732))
+        (stroke (width 0) (type default))
+        (fill (type none)))
+      (polyline
+        (pts
+          (xy -0.508 15.748)
+          (xy 0.762 15.748)
+          (xy 0.381 15.621)
+          (xy 0.381 15.875)
+          (xy 0.762 15.748))
+        (stroke (width 0) (type default))
+        (fill (type none)))
+      (polyline
+        (pts
+          (xy 3.048 13.589)
+          (xy 3.556 14.097)
+          (xy 4.064 13.081)
+          (xy 3.048 13.589)
+          (xy 3.048 13.589))
+        (stroke (width 0) (type default))
+        (fill (type outline)))
+      (text "CH1"
+        (at 0 19.84 0)
+        (effects
+          (font (size 1 1))))
+      (rectangle
+        (start -5.08 8.89)
+        (end 5.08 1.27)
+        (stroke (width 0.254) (type default))
+        (fill (type background)))
+      (polyline
+        (pts (xy -3.175 4.445) (xy -1.905 4.445))
+        (stroke (width 0.254) (type default))
+        (fill (type none)))
+      (polyline
+        (pts (xy 2.54 5.715) (xy 4.445 7.62))
+        (stroke (width 0) (type default))
+        (fill (type none)))
+      (polyline
+        (pts (xy 4.445 2.54) (xy 2.54 4.445))
+        (stroke (width 0) (type default))
+        (fill (type outline)))
+      (polyline
+        (pts (xy 4.445 2.54) (xy 5.08 2.54))
+        (stroke (width 0) (type default))
+        (fill (type none)))
+      (polyline
+        (pts (xy 4.445 7.62) (xy 5.08 7.62))
+        (stroke (width 0) (type default))
+        (fill (type none)))
+      (polyline
+        (pts (xy -2.54 4.445) (xy -2.54 2.54) (xy -5.08 2.54))
+        (stroke (width 0) (type default))
+        (fill (type none)))
+      (polyline
+        (pts (xy 2.54 6.985) (xy 2.54 3.175) (xy 2.54 3.175))
+        (stroke (width 0.508) (type default))
+        (fill (type none)))
+      (polyline
+        (pts
+          (xy -5.08 7.62)
+          (xy -2.54 7.62)
+          (xy -2.54 3.81)
+          (xy -2.54 5.715))
+        (stroke (width 0) (type default))
+        (fill (type none)))
+      (polyline
+        (pts
+          (xy -2.54 4.445)
+          (xy -3.175 5.715)
+          (xy -1.905 5.715)
+          (xy -2.54 4.445))
+        (stroke (width 0.254) (type default))
+        (fill (type none)))
+      (polyline
+        (pts
+          (xy -0.508 4.572)
+          (xy 0.762 4.572)
+          (xy 0.381 4.445)
+          (xy 0.381 4.699)
+          (xy 0.762 4.572))
+        (stroke (width 0) (type default))
+        (fill (type none)))
+      (polyline
+        (pts
+          (xy -0.508 5.588)
+          (xy 0.762 5.588)
+          (xy 0.381 5.461)
+          (xy 0.381 5.715)
+          (xy 0.762 5.588))
+        (stroke (width 0) (type default))
+        (fill (type none)))
+      (polyline
+        (pts
+          (xy 3.048 3.429)
+          (xy 3.556 3.937)
+          (xy 4.064 2.921)
+          (xy 3.048 3.429)
+          (xy 3.048 3.429))
+        (stroke (width 0) (type default))
+        (fill (type outline)))
+      (text "CH2"
+        (at 0 9.68 0)
+        (effects
+          (font (size 1 1))))
+      (rectangle
+        (start -5.08 -1.27)
+        (end 5.08 -8.89)
+        (stroke (width 0.254) (type default))
+        (fill (type background)))
+      (polyline
+        (pts (xy -3.175 -5.715) (xy -1.905 -5.715))
+        (stroke (width 0.254) (type default))
+        (fill (type none)))
+      (polyline
+        (pts (xy 2.54 -4.445) (xy 4.445 -2.54))
+        (stroke (width 0) (type default))
+        (fill (type none)))
+      (polyline
+        (pts (xy 4.445 -7.62) (xy 2.54 -5.715))
+        (stroke (width 0) (type default))
+        (fill (type outline)))
+      (polyline
+        (pts (xy 4.445 -7.62) (xy 5.08 -7.62))
+        (stroke (width 0) (type default))
+        (fill (type none)))
+      (polyline
+        (pts (xy 4.445 -2.54) (xy 5.08 -2.54))
+        (stroke (width 0) (type default))
+        (fill (type none)))
+      (polyline
+        (pts (xy -2.54 -5.715) (xy -2.54 -7.62) (xy -5.08 -7.62))
+        (stroke (width 0) (type default))
+        (fill (type none)))
+      (polyline
+        (pts (xy 2.54 -3.175) (xy 2.54 -6.985) (xy 2.54 -6.985))
+        (stroke (width 0.508) (type default))
+        (fill (type none)))
+      (polyline
+        (pts
+          (xy -5.08 -2.54)
+          (xy -2.54 -2.54)
+          (xy -2.54 -6.35)
+          (xy -2.54 -4.445))
+        (stroke (width 0) (type default))
+        (fill (type none)))
+      (polyline
+        (pts
+          (xy -2.54 -5.715)
+          (xy -3.175 -4.445)
+          (xy -1.905 -4.445)
+          (xy -2.54 -5.715))
+        (stroke (width 0.254) (type default))
+        (fill (type none)))
+      (polyline
+        (pts
+          (xy -0.508 -5.588)
+          (xy 0.762 -5.588)
+          (xy 0.381 -5.715)
+          (xy 0.381 -5.461)
+          (xy 0.762 -5.588))
+        (stroke (width 0) (type default))
+        (fill (type none)))
+      (polyline
+        (pts
+          (xy -0.508 -4.572)
+          (xy 0.762 -4.572)
+          (xy 0.381 -4.699)
+          (xy 0.381 -4.445)
+          (xy 0.762 -4.572))
+        (stroke (width 0) (type default))
+        (fill (type none)))
+      (polyline
+        (pts
+          (xy 3.048 -6.731)
+          (xy 3.556 -6.223)
+          (xy 4.064 -7.239)
+          (xy 3.048 -6.731)
+          (xy 3.048 -6.731))
+        (stroke (width 0) (type default))
+        (fill (type outline)))
+      (text "CH3"
+        (at 0 -0.48 0)
+        (effects
+          (font (size 1 1))))
+      (rectangle
+        (start -5.08 -11.43)
+        (end 5.08 -19.05)
+        (stroke (width 0.254) (type default))
+        (fill (type background)))
+      (polyline
+        (pts (xy -3.175 -15.875) (xy -1.905 -15.875))
+        (stroke (width 0.254) (type default))
+        (fill (type none)))
+      (polyline
+        (pts (xy 2.54 -14.605) (xy 4.445 -12.7))
+        (stroke (width 0) (type default))
+        (fill (type none)))
+      (polyline
+        (pts (xy 4.445 -17.78) (xy 2.54 -15.875))
+        (stroke (width 0) (type default))
+        (fill (type outline)))
+      (polyline
+        (pts (xy 4.445 -17.78) (xy 5.08 -17.78))
+        (stroke (width 0) (type default))
+        (fill (type none)))
+      (polyline
+        (pts (xy 4.445 -12.7) (xy 5.08 -12.7))
+        (stroke (width 0) (type default))
+        (fill (type none)))
+      (polyline
+        (pts (xy -2.54 -15.875) (xy -2.54 -17.78) (xy -5.08 -17.78))
+        (stroke (width 0) (type default))
+        (fill (type none)))
+      (polyline
+        (pts (xy 2.54 -13.335) (xy 2.54 -17.145) (xy 2.54 -17.145))
+        (stroke (width 0.508) (type default))
+        (fill (type none)))
+      (polyline
+        (pts
+          (xy -5.08 -12.7)
+          (xy -2.54 -12.7)
+          (xy -2.54 -16.51)
+          (xy -2.54 -14.605))
+        (stroke (width 0) (type default))
+        (fill (type none)))
+      (polyline
+        (pts
+          (xy -2.54 -15.875)
+          (xy -3.175 -14.605)
+          (xy -1.905 -14.605)
+          (xy -2.54 -15.875))
+        (stroke (width 0.254) (type default))
+        (fill (type none)))
+      (polyline
+        (pts
+          (xy -0.508 -15.748)
+          (xy 0.762 -15.748)
+          (xy 0.381 -15.875)
+          (xy 0.381 -15.621)
+          (xy 0.762 -15.748))
+        (stroke (width 0) (type default))
+        (fill (type none)))
+      (polyline
+        (pts
+          (xy -0.508 -14.732)
+          (xy 0.762 -14.732)
+          (xy 0.381 -14.859)
+          (xy 0.381 -14.605)
+          (xy 0.762 -14.732))
+        (stroke (width 0) (type default))
+        (fill (type none)))
+      (polyline
+        (pts
+          (xy 3.048 -16.891)
+          (xy 3.556 -16.383)
+          (xy 4.064 -17.399)
+          (xy 3.048 -16.891)
+          (xy 3.048 -16.891))
+        (stroke (width 0) (type default))
+        (fill (type outline)))
+      (text "CH4"
+        (at 0 -10.64 0)
+        (effects
+          (font (size 1 1)))))
+    (symbol "LTV-847_Full_1_1"
+      (pin passive line
+        (at -7.62 17.78 0)
+        (length 2.54)
+        (name "A"
+          (effects
+            (font (size 1.27 1.27))))
+        (number "1"
+          (effects
+            (font (size 1.27 1.27)))))
+      (pin passive line
+        (at 7.62 12.7 180)
+        (length 2.54)
+        (name "E"
+          (effects
+            (font (size 1.27 1.27))))
+        (number "15"
+          (effects
+            (font (size 1.27 1.27)))))
+      (pin passive line
+        (at 7.62 17.78 180)
+        (length 2.54)
+        (name "C"
+          (effects
+            (font (size 1.27 1.27))))
+        (number "16"
+          (effects
+            (font (size 1.27 1.27)))))
+      (pin passive line
+        (at -7.62 12.7 0)
+        (length 2.54)
+        (name "K"
+          (effects
+            (font (size 1.27 1.27))))
+        (number "2"
+          (effects
+            (font (size 1.27 1.27)))))
+      (pin passive line
+        (at 7.62 2.54 180)
+        (length 2.54)
+        (name "E"
+          (effects
+            (font (size 1.27 1.27))))
+        (number "13"
+          (effects
+            (font (size 1.27 1.27)))))
+      (pin passive line
+        (at 7.62 7.62 180)
+        (length 2.54)
+        (name "C"
+          (effects
+            (font (size 1.27 1.27))))
+        (number "14"
+          (effects
+            (font (size 1.27 1.27)))))
+      (pin passive line
+        (at -7.62 7.62 0)
+        (length 2.54)
+        (name "A"
+          (effects
+            (font (size 1.27 1.27))))
+        (number "3"
+          (effects
+            (font (size 1.27 1.27)))))
+      (pin passive line
+        (at -7.62 2.54 0)
+        (length 2.54)
+        (name "K"
+          (effects
+            (font (size 1.27 1.27))))
+        (number "4"
+          (effects
+            (font (size 1.27 1.27)))))
+      (pin passive line
+        (at 7.62 -7.62 180)
+        (length 2.54)
+        (name "E"
+          (effects
+            (font (size 1.27 1.27))))
+        (number "11"
+          (effects
+            (font (size 1.27 1.27)))))
+      (pin passive line
+        (at 7.62 -2.54 180)
+        (length 2.54)
+        (name "C"
+          (effects
+            (font (size 1.27 1.27))))
+        (number "12"
+          (effects
+            (font (size 1.27 1.27)))))
+      (pin passive line
+        (at -7.62 -2.54 0)
+        (length 2.54)
+        (name "A"
+          (effects
+            (font (size 1.27 1.27))))
+        (number "5"
+          (effects
+            (font (size 1.27 1.27)))))
+      (pin passive line
+        (at -7.62 -7.62 0)
+        (length 2.54)
+        (name "K"
+          (effects
+            (font (size 1.27 1.27))))
+        (number "6"
+          (effects
+            (font (size 1.27 1.27)))))
+      (pin passive line
+        (at 7.62 -12.7 180)
+        (length 2.54)
+        (name "C"
+          (effects
+            (font (size 1.27 1.27))))
+        (number "10"
+          (effects
+            (font (size 1.27 1.27)))))
+      (pin passive line
+        (at -7.62 -12.7 0)
+        (length 2.54)
+        (name "A"
+          (effects
+            (font (size 1.27 1.27))))
+        (number "7"
+          (effects
+            (font (size 1.27 1.27)))))
+      (pin passive line
+        (at -7.62 -17.78 0)
+        (length 2.54)
+        (name "K"
+          (effects
+            (font (size 1.27 1.27))))
+        (number "8"
+          (effects
+            (font (size 1.27 1.27)))))
+      (pin passive line
+        (at 7.62 -17.78 180)
+        (length 2.54)
+        (name "E"
+          (effects
+            (font (size 1.27 1.27))))
+        (number "9"
+          (effects
+            (font (size 1.27 1.27)))))))
+  (symbol "Pololu_2595_LevelShifter_4ch"
+    (pin_names (offset 1.016))
+    (in_bom yes)
+    (on_board yes)
+    (property "Reference" "U"
+      (at -10.16 8.89 0)
+      (effects
+        (font (size 1.27 1.27))
+        (justify left)))
+    (property "Value" "Pololu 2595"
+      (at -10.16 -8.89 0)
+      (effects
+        (font (size 1.27 1.27))
+        (justify left)))
+    (property "Footprint" "Prokopov:Pololu_2595_LevelShifter_2x5"
+      (at 0 0 0)
+      (effects
+        (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "https://www.pololu.com/product/2595"
+      (at 0 0 0)
+      (effects
+        (font (size 1.27 1.27)) hide))
+    (property "ki_keywords" "level shifter bidirectional BSS138 Pololu"
+      (at 0 0 0)
+      (effects
+        (font (size 1.27 1.27)) hide))
+    (property "ki_description" "Pololu #2595 4-channel bidirectional logic level shifter (MOSFET + 10k pull-ups). LV 1.5-7 V, HV LV..18 V. No GND pin on the board; both sides need a common ground."
+      (at 0 0 0)
+      (effects
+        (font (size 1.27 1.27)) hide))
+    (symbol "Pololu_2595_LevelShifter_4ch_0_1"
+      (rectangle
+        (start -10.16 7.62)
+        (end 10.16 -7.62)
+        (stroke (width 0.254) (type default))
+        (fill (type background))))
+    (symbol "Pololu_2595_LevelShifter_4ch_1_1"
+      (pin power_in line
+        (at -12.7 5.08 0)
+        (length 2.54)
+        (name "LV"
+          (effects
+            (font (size 1.27 1.27))))
+        (number "1"
+          (effects
+            (font (size 1.27 1.27)))))
+      (pin bidirectional line
+        (at -12.7 2.54 0)
+        (length 2.54)
+        (name "L1"
+          (effects
+            (font (size 1.27 1.27))))
+        (number "2"
+          (effects
+            (font (size 1.27 1.27)))))
+      (pin bidirectional line
+        (at -12.7 0 0)
+        (length 2.54)
+        (name "L2"
+          (effects
+            (font (size 1.27 1.27))))
+        (number "3"
+          (effects
+            (font (size 1.27 1.27)))))
+      (pin bidirectional line
+        (at -12.7 -2.54 0)
+        (length 2.54)
+        (name "L3"
+          (effects
+            (font (size 1.27 1.27))))
+        (number "4"
+          (effects
+            (font (size 1.27 1.27)))))
+      (pin bidirectional line
+        (at -12.7 -5.08 0)
+        (length 2.54)
+        (name "L4"
+          (effects
+            (font (size 1.27 1.27))))
+        (number "5"
+          (effects
+            (font (size 1.27 1.27)))))
+      (pin power_in line
+        (at 12.7 5.08 180)
+        (length 2.54)
+        (name "HV"
+          (effects
+            (font (size 1.27 1.27))))
+        (number "10"
+          (effects
+            (font (size 1.27 1.27)))))
+      (pin bidirectional line
+        (at 12.7 2.54 180)
+        (length 2.54)
+        (name "H1"
+          (effects
+            (font (size 1.27 1.27))))
+        (number "9"
+          (effects
+            (font (size 1.27 1.27)))))
+      (pin bidirectional line
+        (at 12.7 0 180)
+        (length 2.54)
+        (name "H2"
+          (effects
+            (font (size 1.27 1.27))))
+        (number "8"
+          (effects
+            (font (size 1.27 1.27)))))
+      (pin bidirectional line
+        (at 12.7 -2.54 180)
+        (length 2.54)
+        (name "H3"
+          (effects
+            (font (size 1.27 1.27))))
+        (number "7"
+          (effects
+            (font (size 1.27 1.27)))))
+      (pin bidirectional line
+        (at 12.7 -5.08 180)
+        (length 2.54)
+        (name "H4"
+          (effects
+            (font (size 1.27 1.27))))
+        (number "6"
+          (effects
+            (font (size 1.27 1.27)))))))
+  (symbol "Omron_G5LE-1_12VDC"
+    (in_bom yes)
+    (on_board yes)
+    (property "Reference" "K"
+      (at 11.43 3.81 0)
+      (effects
+        (font (size 1.27 1.27))
+        (justify left)))
+    (property "Value" "G5LE-1 12VDC"
+      (at 11.43 1.27 0)
+      (effects
+        (font (size 1.27 1.27))
+        (justify left)))
+    (property "Footprint" "Prokopov:Relay_SPDT_Omron_G5LE-1"
+      (at 11.43 -1.27 0)
+      (effects
+        (font (size 1.27 1.27))
+        (justify left) hide))
+    (property "Datasheet" "https://omronfs.omron.com/en_US/ecb/products/pdf/en-g5le.pdf"
+      (at 0 0 0)
+      (effects
+        (font (size 1.27 1.27)) hide))
+    (property "ki_keywords" "Miniature Single Pole Relay"
+      (at 0 0 0)
+      (effects
+        (font (size 1.27 1.27)) hide))
+    (property "ki_description" "Omron G5LE-1 12VDC, SPDT 10 A (8 A @ 30 VDC). Coil 12 V, 33.3 mA, 360 ohm (2-5). 1 = COM, 3 = NO, 4 = NC. Use flyback diode across the coil."
+      (at 0 0 0)
+      (effects
+        (font (size 1.27 1.27)) hide))
+    (property "ki_fp_filters" "Relay*SPDT*Omron*G5LE?1*"
+      (at 0 0 0)
+      (effects
+        (font (size 1.27 1.27)) hide))
+    (symbol "Omron_G5LE-1_12VDC_0_0"
+      (polyline
+        (pts
+          (xy 7.62 5.08)
+          (xy 7.62 2.54)
+          (xy 6.985 3.175)
+          (xy 7.62 3.81))
+        (stroke (width 0) (type default))
+        (fill (type none))))
+    (symbol "Omron_G5LE-1_12VDC_0_1"
+      (rectangle
+        (start -10.16 5.08)
+        (end 10.16 -5.08)
+        (stroke (width 0.254) (type default))
+        (fill (type background)))
+      (rectangle
+        (start -8.255 1.905)
+        (end -1.905 -1.905)
+        (stroke (width 0.254) (type default))
+        (fill (type none)))
+      (polyline
+        (pts (xy -7.62 -1.905) (xy -2.54 1.905))
+        (stroke (width 0.254) (type default))
+        (fill (type none)))
+      (polyline
+        (pts (xy -5.08 -5.08) (xy -5.08 -1.905))
+        (stroke (width 0) (type default))
+        (fill (type none)))
+      (polyline
+        (pts (xy -5.08 5.08) (xy -5.08 1.905))
+        (stroke (width 0) (type default))
+        (fill (type none)))
+      (polyline
+        (pts (xy -1.905 0) (xy -1.27 0))
+        (stroke (width 0.254) (type default))
+        (fill (type none)))
+      (polyline
+        (pts (xy -0.635 0) (xy 0 0))
+        (stroke (width 0.254) (type default))
+        (fill (type none)))
+      (polyline
+        (pts (xy 0.635 0) (xy 1.27 0))
+        (stroke (width 0.254) (type default))
+        (fill (type none)))
+      (polyline
+        (pts (xy 1.905 0) (xy 2.54 0))
+        (stroke (width 0.254) (type default))
+        (fill (type none)))
+      (polyline
+        (pts (xy 3.175 0) (xy 3.81 0))
+        (stroke (width 0.254) (type default))
+        (fill (type none)))
+      (polyline
+        (pts (xy 5.08 -2.54) (xy 3.175 3.81))
+        (stroke (width 0.508) (type default))
+        (fill (type none)))
+      (polyline
+        (pts (xy 5.08 -2.54) (xy 5.08 -5.08))
+        (stroke (width 0) (type default))
+        (fill (type none)))
+      (polyline
+        (pts
+          (xy 2.54 5.08)
+          (xy 2.54 2.54)
+          (xy 3.175 3.175)
+          (xy 2.54 3.81))
+        (stroke (width 0) (type default))
+        (fill (type outline))))
+    (symbol "Omron_G5LE-1_12VDC_1_1"
+      (pin passive line
+        (at 5.08 -7.62 90)
+        (length 2.54)
+        (name "COM"
+          (effects
+            (font (size 1.27 1.27))))
+        (number "1"
+          (effects
+            (font (size 1.27 1.27)))))
+      (pin passive line
+        (at -5.08 -7.62 90)
+        (length 2.54)
+        (name "COIL"
+          (effects
+            (font (size 1.27 1.27))))
+        (number "2"
+          (effects
+            (font (size 1.27 1.27)))))
+      (pin passive line
+        (at 7.62 7.62 270)
+        (length 2.54)
+        (name "NO"
+          (effects
+            (font (size 1.27 1.27))))
+        (number "3"
+          (effects
+            (font (size 1.27 1.27)))))
+      (pin passive line
+        (at 2.54 7.62 270)
+        (length 2.54)
+        (name "NC"
+          (effects
+            (font (size 1.27 1.27))))
+        (number "4"
+          (effects
+            (font (size 1.27 1.27)))))
+      (pin passive line
+        (at -5.08 7.62 270)
+        (length 2.54)
+        (name "COIL"
+          (effects
+            (font (size 1.27 1.27))))
+        (number "5"
+          (effects
+            (font (size 1.27 1.27)))))))
+  (symbol "XL4015_CC_CV_Module"
+    (pin_names (offset 1.016))
+    (in_bom yes)
+    (on_board yes)
+    (property "Reference" "MOD"
+      (at -10.16 6.35 0)
+      (effects
+        (font (size 1.27 1.27))
+        (justify left)))
+    (property "Value" "XL4015 CC/CV"
+      (at -10.16 -6.35 0)
+      (effects
+        (font (size 1.27 1.27))
+        (justify left)))
+    (property "Footprint" "Prokopov:Module_XL4015_WirePads"
+      (at 0 0 0)
+      (effects
+        (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "~"
+      (at 0 0 0)
+      (effects
+        (font (size 1.27 1.27)) hide))
+    (property "ki_keywords" "buck DC-DC module"
+      (at 0 0 0)
+      (effects
+        (font (size 1.27 1.27)) hide))
+    (property "ki_description" "XL4015 5 A CC/CV buck module (typ. 51 x 26.5 mm); used as SLA charger. OUT- is behind the current shunt"
+      (at 0 0 0)
+      (effects
+        (font (size 1.27 1.27)) hide))
+    (symbol "XL4015_CC_CV_Module_0_1"
+      (rectangle
+        (start -10.16 5.08)
+        (end 10.16 -5.08)
+        (stroke (width 0.254) (type default))
+        (fill (type background))))
+    (symbol "XL4015_CC_CV_Module_1_1"
+      (pin power_in line
+        (at -12.7 2.54 0)
+        (length 2.54)
+        (name "IN+"
+          (effects
+            (font (size 1.27 1.27))))
+        (number "1"
+          (effects
+            (font (size 1.27 1.27)))))
+      (pin power_in line
+        (at -12.7 -2.54 0)
+        (length 2.54)
+        (name "IN-"
+          (effects
+            (font (size 1.27 1.27))))
+        (number "2"
+          (effects
+            (font (size 1.27 1.27)))))
+      (pin power_out line
+        (at 12.7 2.54 180)
+        (length 2.54)
+        (name "OUT+"
+          (effects
+            (font (size 1.27 1.27))))
+        (number "3"
+          (effects
+            (font (size 1.27 1.27)))))
+      (pin passive line
+        (at 12.7 -2.54 180)
+        (length 2.54)
+        (name "OUT-"
+          (effects
+            (font (size 1.27 1.27))))
+        (number "4"
+          (effects
+            (font (size 1.27 1.27)))))))
+  (symbol "LM2596_Module"
+    (pin_names (offset 1.016))
+    (in_bom yes)
+    (on_board yes)
+    (property "Reference" "MOD"
+      (at -10.16 6.35 0)
+      (effects
+        (font (size 1.27 1.27))
+        (justify left)))
+    (property "Value" "LM2596"
+      (at -10.16 -6.35 0)
+      (effects
+        (font (size 1.27 1.27))
+        (justify left)))
+    (property "Footprint" "Prokopov:Module_LM2596_WirePads"
+      (at 0 0 0)
+      (effects
+        (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "~"
+      (at 0 0 0)
+      (effects
+        (font (size 1.27 1.27)) hide))
+    (property "ki_keywords" "buck DC-DC module"
+      (at 0 0 0)
+      (effects
+        (font (size 1.27 1.27)) hide))
+    (property "ki_description" "LM2596 adjustable buck module (typ. 43 x 21 mm)"
+      (at 0 0 0)
+      (effects
+        (font (size 1.27 1.27)) hide))
+    (symbol "LM2596_Module_0_1"
+      (rectangle
+        (start -10.16 5.08)
+        (end 10.16 -5.08)
+        (stroke (width 0.254) (type default))
+        (fill (type background))))
+    (symbol "LM2596_Module_1_1"
+      (pin power_in line
+        (at -12.7 2.54 0)
+        (length 2.54)
+        (name "IN+"
+          (effects
+            (font (size 1.27 1.27))))
+        (number "1"
+          (effects
+            (font (size 1.27 1.27)))))
+      (pin power_in line
+        (at -12.7 -2.54 0)
+        (length 2.54)
+        (name "IN-"
+          (effects
+            (font (size 1.27 1.27))))
+        (number "2"
+          (effects
+            (font (size 1.27 1.27)))))
+      (pin power_out line
+        (at 12.7 2.54 180)
+        (length 2.54)
+        (name "OUT+"
+          (effects
+            (font (size 1.27 1.27))))
+        (number "3"
+          (effects
+            (font (size 1.27 1.27)))))
+      (pin passive line
+        (at 12.7 -2.54 180)
+        (length 2.54)
+        (name "OUT-"
+          (effects
+            (font (size 1.27 1.27))))
+        (number "4"
+          (effects
+            (font (size 1.27 1.27)))))))
+  (symbol "AD3W-HT_5V"
+    (pin_names (offset 1.016))
+    (in_bom yes)
+    (on_board yes)
+    (property "Reference" "PS"
+      (at -10.16 6.35 0)
+      (effects
+        (font (size 1.27 1.27))
+        (justify left)))
+    (property "Value" "AD3W-HT 5V 0.7A"
+      (at -10.16 -6.35 0)
+      (effects
+        (font (size 1.27 1.27))
+        (justify left)))
+    (property "Footprint" "Prokopov:AD3W-HT_SIP4"
+      (at 0 0 0)
+      (effects
+        (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "~"
+      (at 0 0 0)
+      (effects
+        (font (size 1.27 1.27)) hide))
+    (property "ki_keywords" "AC/DC power supply 230V 5V"
+      (at 0 0 0)
+      (effects
+        (font (size 1.27 1.27)) hide))
+    (property "ki_description" "Sirius-PCB AD3W-HT 3 W AC/DC module, 5 V / 0.7 A, SIP-4: 1 L, 2 N, 3 +V, 4 -V"
+      (at 0 0 0)
+      (effects
+        (font (size 1.27 1.27)) hide))
+    (symbol "AD3W-HT_5V_0_1"
+      (rectangle
+        (start -10.16 5.08)
+        (end 10.16 -5.08)
+        (stroke (width 0.254) (type default))
+        (fill (type background)))
+      (text "230 VAC"
+        (at -5.08 0 0)
+        (effects
+          (font (size 1 1)))))
+    (symbol "AD3W-HT_5V_1_1"
+      (pin power_in line
+        (at -12.7 2.54 0)
+        (length 2.54)
+        (name "AC_L"
+          (effects
+            (font (size 1.27 1.27))))
+        (number "1"
+          (effects
+            (font (size 1.27 1.27)))))
+      (pin power_in line
+        (at -12.7 -2.54 0)
+        (length 2.54)
+        (name "AC_N"
+          (effects
+            (font (size 1.27 1.27))))
+        (number "2"
+          (effects
+            (font (size 1.27 1.27)))))
+      (pin power_out line
+        (at 12.7 2.54 180)
+        (length 2.54)
+        (name "+5V"
+          (effects
+            (font (size 1.27 1.27))))
+        (number "3"
+          (effects
+            (font (size 1.27 1.27)))))
+      (pin power_out line
+        (at 12.7 -2.54 180)
+        (length 2.54)
+        (name "-V"
+          (effects
+            (font (size 1.27 1.27))))
+        (number "4"
+          (effects
+            (font (size 1.27 1.27)))))))
+  (symbol "Seeed_XIAO_ESP32"
+    (pin_numbers hide)
+    (pin_names (offset 1.016))
+    (in_bom yes)
+    (on_board yes)
+    (property "Reference" "U"
+      (at -10.16 11.43 0)
+      (effects
+        (font (size 1.27 1.27))
+        (justify left)))
+    (property "Value" "XIAO ESP32-C3/C6"
+      (at -10.16 -11.43 0)
+      (effects
+        (font (size 1.27 1.27))
+        (justify left)))
+    (property "Footprint" "Prokopov:XIAO_Socketed"
+      (at 0 0 0)
+      (effects
+        (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "https://wiki.seeedstudio.com/"
+      (at 0 0 0)
+      (effects
+        (font (size 1.27 1.27)) hide))
+    (property "ki_keywords" "XIAO ESP32 Seeed"
+      (at 0 0 0)
+      (effects
+        (font (size 1.27 1.27)) hide))
+    (property "ki_description" "Seeed Studio XIAO (ESP32-C3 / ESP32-C6) on 2 x 1x7 female headers; pin numbers = pad names D0..D10, 5V, GND, 3V3"
+      (at 0 0 0)
+      (effects
+        (font (size 1.27 1.27)) hide))
+    (symbol "Seeed_XIAO_ESP32_0_1"
+      (rectangle
+        (start -10.16 10.16)
+        (end 10.16 -10.16)
+        (stroke (width 0.254) (type default))
+        (fill (type background))))
+    (symbol "Seeed_XIAO_ESP32_1_1"
+      (pin bidirectional line
+        (at -12.7 7.62 0)
+        (length 2.54)
+        (name "D0"
+          (effects
+            (font (size 1.27 1.27))))
+        (number "D0"
+          (effects
+            (font (size 1.27 1.27)))))
+      (pin bidirectional line
+        (at -12.7 5.08 0)
+        (length 2.54)
+        (name "D1"
+          (effects
+            (font (size 1.27 1.27))))
+        (number "D1"
+          (effects
+            (font (size 1.27 1.27)))))
+      (pin bidirectional line
+        (at -12.7 2.54 0)
+        (length 2.54)
+        (name "D2"
+          (effects
+            (font (size 1.27 1.27))))
+        (number "D2"
+          (effects
+            (font (size 1.27 1.27)))))
+      (pin bidirectional line
+        (at -12.7 0 0)
+        (length 2.54)
+        (name "D3"
+          (effects
+            (font (size 1.27 1.27))))
+        (number "D3"
+          (effects
+            (font (size 1.27 1.27)))))
+      (pin bidirectional line
+        (at -12.7 -2.54 0)
+        (length 2.54)
+        (name "D4"
+          (effects
+            (font (size 1.27 1.27))))
+        (number "D4"
+          (effects
+            (font (size 1.27 1.27)))))
+      (pin bidirectional line
+        (at -12.7 -5.08 0)
+        (length 2.54)
+        (name "D5"
+          (effects
+            (font (size 1.27 1.27))))
+        (number "D5"
+          (effects
+            (font (size 1.27 1.27)))))
+      (pin bidirectional line
+        (at -12.7 -7.62 0)
+        (length 2.54)
+        (name "D6"
+          (effects
+            (font (size 1.27 1.27))))
+        (number "D6"
+          (effects
+            (font (size 1.27 1.27)))))
+      (pin power_in line
+        (at 12.7 7.62 180)
+        (length 2.54)
+        (name "5V"
+          (effects
+            (font (size 1.27 1.27))))
+        (number "5V"
+          (effects
+            (font (size 1.27 1.27)))))
+      (pin power_in line
+        (at 12.7 5.08 180)
+        (length 2.54)
+        (name "GND"
+          (effects
+            (font (size 1.27 1.27))))
+        (number "GND"
+          (effects
+            (font (size 1.27 1.27)))))
+      (pin power_out line
+        (at 12.7 2.54 180)
+        (length 2.54)
+        (name "3V3"
+          (effects
+            (font (size 1.27 1.27))))
+        (number "3V3"
+          (effects
+            (font (size 1.27 1.27)))))
+      (pin bidirectional line
+        (at 12.7 0 180)
+        (length 2.54)
+        (name "D10"
+          (effects
+            (font (size 1.27 1.27))))
+        (number "D10"
+          (effects
+            (font (size 1.27 1.27)))))
+      (pin bidirectional line
+        (at 12.7 -2.54 180)
+        (length 2.54)
+        (name "D9"
+          (effects
+            (font (size 1.27 1.27))))
+        (number "D9"
+          (effects
+            (font (size 1.27 1.27)))))
+      (pin bidirectional line
+        (at 12.7 -5.08 180)
+        (length 2.54)
+        (name "D8"
+          (effects
+            (font (size 1.27 1.27))))
+        (number "D8"
+          (effects
+            (font (size 1.27 1.27)))))
+      (pin bidirectional line
+        (at 12.7 -7.62 180)
+        (length 2.54)
+        (name "D7"
+          (effects
+            (font (size 1.27 1.27))))
+        (number "D7"
+          (effects
+            (font (size 1.27 1.27)))))))
+  (symbol "HMMD_Radar_LD2420"
+    (pin_names (offset 1.016))
+    (in_bom yes)
+    (on_board yes)
+    (property "Reference" "J"
+      (at -10.16 8.89 0)
+      (effects
+        (font (size 1.27 1.27))
+        (justify left)))
+    (property "Value" "HMMD / LD2420"
+      (at -10.16 -8.89 0)
+      (effects
+        (font (size 1.27 1.27))
+        (justify left)))
+    (property "Footprint" "Prokopov:HMMD_Radar_Socketed"
+      (at 0 0 0)
+      (effects
+        (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "~"
+      (at 0 0 0)
+      (effects
+        (font (size 1.27 1.27)) hide))
+    (property "ki_keywords" "mmWave radar presence LD2420 HMMD"
+      (at 0 0 0)
+      (effects
+        (font (size 1.27 1.27)) hide))
+    (property "ki_description" "Waveshare HMMD mmWave (S3KM1110) / HLK-LD2420 on 1x5 female header: 1 3V3, 2 GND, 3 TX, 4 RX, 5 OT2"
+      (at 0 0 0)
+      (effects
+        (font (size 1.27 1.27)) hide))
+    (symbol "HMMD_Radar_LD2420_0_1"
+      (rectangle
+        (start -10.16 7.62)
+        (end 10.16 -7.62)
+        (stroke (width 0.254) (type default))
+        (fill (type background))))
+    (symbol "HMMD_Radar_LD2420_1_1"
+      (pin power_in line
+        (at -12.7 5.08 0)
+        (length 2.54)
+        (name "3V3"
+          (effects
+            (font (size 1.27 1.27))))
+        (number "1"
+          (effects
+            (font (size 1.27 1.27)))))
+      (pin power_in line
+        (at -12.7 2.54 0)
+        (length 2.54)
+        (name "GND"
+          (effects
+            (font (size 1.27 1.27))))
+        (number "2"
+          (effects
+            (font (size 1.27 1.27)))))
+      (pin output line
+        (at -12.7 0 0)
+        (length 2.54)
+        (name "TX"
+          (effects
+            (font (size 1.27 1.27))))
+        (number "3"
+          (effects
+            (font (size 1.27 1.27)))))
+      (pin input line
+        (at -12.7 -2.54 0)
+        (length 2.54)
+        (name "RX"
+          (effects
+            (font (size 1.27 1.27))))
+        (number "4"
+          (effects
+            (font (size 1.27 1.27)))))
+      (pin output line
+        (at -12.7 -5.08 0)
+        (length 2.54)
+        (name "OT2"
+          (effects
+            (font (size 1.27 1.27))))
+        (number "5"
+          (effects
+            (font (size 1.27 1.27))))))))

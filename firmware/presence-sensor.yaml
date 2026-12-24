@@ -1,0 +1,463 @@
+# PROKOPOV Presence Lite 2.3.5 RC - Rev G only, ESPHome 2026.11.3
+# Install with the relay load disconnected; never connect USB while the board is on mains.
+esphome:
+  name: presence-sensor
+  friendly_name: "PROKOPOV Presence Rev G"
+  comment: "Presence Lite - HMMD, BH1750, Finder, webhook"
+  project:
+    name: prokopov.presence_revg
+    version: "2.3.5-lite-rc"
+  on_boot:
+    priority: -100
+    then:
+      - lambda: |-
+          if (!plite::ordered_profile(id(lite_profile_data))) id(lite_profile_data)=std::string(128,'0');
+          id(lite_profile).publish_state(id(lite_profile_data));
+  includes:
+    - presence_lite_234.h
+
+esp32:
+  variant: esp32c3
+  flash_size: 4MB
+  framework:
+    type: esp-idf
+
+preferences:
+  flash_write_interval: 30s
+
+logger:
+  level: WARN
+
+api:
+  reboot_timeout: 0s
+
+ota:
+  - platform: esphome
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  reboot_timeout: 5min
+  power_save_mode: NONE
+  post_connect_roaming: false
+
+web_server:
+  port: 80
+  version: 3
+  local: false
+  js_include: presence_lite_235.js
+  js_url: ""
+  css_url: ""
+  log: false
+  ota: false
+
+http_request:
+  timeout: 1s
+  follow_redirects: false
+  verify_ssl: true
+
+uart:
+  id: radar_uart
+  tx_pin: GPIO4
+  rx_pin: GPIO5
+  baud_rate: 115200
+  parity: NONE
+  stop_bits: 1
+  rx_buffer_size: 512
+  debug:
+    direction: RX
+    dummy_receiver: false
+    after:
+      bytes: 64
+      timeout: 50ms
+    sequence:
+      - lambda: |-
+          auto &r=plite::radar();
+          if (id(radar_mode).current_option() != "Normal") {r.invalidate();return;}
+          if (!std::isfinite(id(lite_local_mask).state)||!std::isfinite(id(lite_remote_mask).state)||
+              !std::isfinite(id(lite_entry).state)||!std::isfinite(id(lite_hold).state)||
+              !std::isfinite(id(lite_confirm).state)||!std::isfinite(id(lite_grace).state)) {r.invalidate();return;}
+          const uint16_t mask=(uint16_t)id(lite_local_mask).state|(id(lite_hook).state?(uint16_t)id(lite_remote_mask).state:0);
+          const uint32_t now=millis();
+          if(!r.configure(mask,(int)id(lite_entry).state,(int)id(lite_hold).state,
+             (uint32_t)id(lite_confirm).state,(uint32_t)(1000*id(lite_grace).state),id(lite_profile_data),id(lite_micro).state))return;
+          for (auto b:bytes) r.byte(b,now);
+
+ld2420:
+  uart_id: radar_uart
+
+i2c:
+  id: bus_i2c
+  sda: GPIO6
+  scl: GPIO7
+  frequency: 100kHz
+  scan: true
+
+globals:
+  - id: lite_profile_data
+    type: std::string
+    restore_value: true
+    max_restore_data_length: 128
+    initial_value: '"00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"'
+  - id: last_lux_ms
+    type: uint32_t
+    restore_value: false
+    initial_value: '0'
+  - id: lux_valid
+    type: bool
+    restore_value: false
+    initial_value: 'false'
+  - id: hook_status
+    type: int
+    restore_value: false
+    initial_value: '0'
+  - id: hook_ack
+    type: int
+    restore_value: false
+    initial_value: '-1'
+  - id: hook_tries
+    type: int
+    restore_value: false
+    initial_value: '0'
+  - id: hook_last_attempt
+    type: uint32_t
+    restore_value: false
+    initial_value: '0'
+  - id: hook_target
+    type: int
+    restore_value: false
+    initial_value: '-1'
+
+switch:
+  - platform: gpio
+    id: lite_relay
+    name: "Lite Relay"
+    pin: GPIO10
+    restore_mode: ALWAYS_OFF
+  - platform: template
+    id: lite_auto
+    name: "Lite Auto"
+    optimistic: true
+    restore_mode: RESTORE_DEFAULT_OFF
+    on_turn_off:
+      - switch.turn_off: lite_relay
+  - platform: template
+    id: lite_use_lux
+    name: "Lite Use Lux"
+    optimistic: true
+    restore_mode: RESTORE_DEFAULT_ON
+  - platform: template
+    id: lite_micro
+    name: "Lite Micro Evidence"
+    optimistic: true
+    restore_mode: RESTORE_DEFAULT_OFF
+  - platform: template
+    id: lite_hook
+    name: "Lite Webhook"
+    optimistic: true
+    restore_mode: RESTORE_DEFAULT_OFF
+    on_turn_on:
+      - lambda: 'id(hook_ack)=-1;id(hook_target)=-1;id(hook_tries)=0;id(hook_status)=0;'
+
+binary_sensor:
+  - platform: gpio
+    id: lite_ot2
+    name: "Lite OT2"
+    device_class: occupancy
+    pin:
+      number: GPIO3
+      mode:
+        input: true
+  - platform: ld2420
+    has_target:
+      id: lite_uart
+      name: "Lite UART"
+      device_class: occupancy
+  - platform: template
+    id: lite_presence
+    name: "Lite Presence"
+    device_class: occupancy
+
+sensor:
+  - platform: bh1750
+    id: lux
+    name: "Lite Lux"
+    i2c_id: bus_i2c
+    address: 0x23
+    update_interval: 5s
+    on_raw_value:
+      - lambda: 'id(lux_valid)=std::isfinite(x);id(last_lux_ms)=millis();'
+  - platform: wifi_signal
+    id: lite_rssi
+    name: "Lite RSSI"
+    update_interval: 30s
+
+number:
+  - platform: template
+    id: lite_source
+    name: "Lite Source"
+    min_value: 0
+    max_value: 6
+    step: 1
+    initial_value: 0
+    mode: box
+    optimistic: true
+    restore_value: true
+  - platform: template
+    id: lite_local_mask
+    name: "Lite Local Zones"
+    min_value: 0
+    max_value: 65535
+    step: 1
+    initial_value: 60
+    mode: box
+    optimistic: true
+    restore_value: true
+  - platform: template
+    id: lite_remote_mask
+    name: "Lite Webhook Zones"
+    min_value: 0
+    max_value: 65535
+    step: 1
+    initial_value: 60
+    mode: box
+    optimistic: true
+    restore_value: true
+  - platform: template
+    id: lite_entry
+    name: "Lite Entry"
+    min_value: 0
+    max_value: 100
+    step: 1
+    initial_value: 50
+    mode: box
+    optimistic: true
+    restore_value: true
+  - platform: template
+    id: lite_hold
+    name: "Lite Hold"
+    min_value: 0
+    max_value: 100
+    step: 1
+    initial_value: 50
+    mode: box
+    optimistic: true
+    restore_value: true
+  - platform: template
+    id: lite_confirm
+    name: "Lite Confirm"
+    min_value: 250
+    max_value: 5000
+    step: 250
+    initial_value: 1000
+    mode: box
+    optimistic: true
+    restore_value: true
+  - platform: template
+    id: lite_grace
+    name: "Lite Grace"
+    min_value: 0
+    max_value: 60
+    step: 1
+    initial_value: 15
+    mode: box
+    optimistic: true
+    restore_value: true
+  - platform: template
+    id: lite_lux_limit
+    name: "Lite Lux Limit"
+    min_value: 0
+    max_value: 2000
+    step: 1
+    initial_value: 10
+    mode: box
+    optimistic: true
+    restore_value: true
+  - platform: template
+    id: lite_delay
+    name: "Lite Relay Delay"
+    min_value: 0
+    max_value: 1800
+    step: 1
+    initial_value: 30
+    mode: box
+    optimistic: true
+    restore_value: true
+  - platform: template
+    id: lite_remote_delay
+    name: "Lite Webhook Delay"
+    min_value: 0
+    max_value: 1800
+    step: 1
+    initial_value: 30
+    mode: box
+    optimistic: true
+    restore_value: true
+  - platform: template
+    id: lite_remote_lux
+    name: "Lite Webhook Lux"
+    min_value: -1
+    max_value: 2000
+    step: 1
+    initial_value: -1
+    mode: box
+    optimistic: true
+    restore_value: true
+
+text:
+  - platform: template
+    id: lite_profile
+    name: "Lite Zone Profile"
+    mode: text
+    min_length: 128
+    max_length: 128
+    initial_value: "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    optimistic: false
+    set_action:
+      - lambda: |-
+          if (!plite::ordered_profile(x)) return;
+          if (id(lite_profile_data)!=x) id(lite_profile_data)=x;
+          id(lite_profile).publish_state(x);
+  - platform: template
+    id: lite_on_url
+    name: "Lite On URL"
+    mode: text
+    min_length: 0
+    max_length: 200
+    initial_value: ""
+    optimistic: true
+    restore_value: true
+  - platform: template
+    id: lite_off_url
+    name: "Lite Off URL"
+    mode: text
+    min_length: 0
+    max_length: 200
+    initial_value: ""
+    optimistic: true
+    restore_value: true
+
+select:
+  - platform: ld2420
+    operating_mode:
+      id: radar_mode
+      name: "Lite Radar Mode"
+
+text_sensor:
+  - platform: ld2420
+    fw_version:
+      name: "Lite Radar Firmware"
+  - platform: template
+    name: "Lite Live"
+    update_interval: 1s
+    lambda: |-
+      const uint32_t now=millis();const auto &r=plite::radar();
+      const bool fresh=r.fresh(now)&&id(radar_mode).current_option()=="Normal";
+      if(!std::isfinite(id(lite_local_mask).state)||!std::isfinite(id(lite_remote_mask).state)||
+         !std::isfinite(id(lite_entry).state)||!std::isfinite(id(lite_hold).state)||
+         !std::isfinite(id(lite_confirm).state)||!std::isfinite(id(lite_grace).state)||
+         !std::isfinite(id(lite_lux_limit).state)||!std::isfinite(id(lite_delay).state)||
+         !std::isfinite(id(lite_remote_delay).state)||!std::isfinite(id(lite_remote_lux).state))return {};
+      char buf[256];
+      int n=snprintf(buf,sizeof(buf),"%lu,%d,%d,%d,%d,%d,%.1f,%.0f,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d",
+        (unsigned long)now,(int)fresh,(int)id(lite_presence).state,(int)id(lite_relay).state,
+        fresh?(int)r.uart_present:-1,id(lite_ot2).has_state()?(int)id(lite_ot2).state:-1,
+        id(lux_valid)&&uint32_t(now-id(last_lux_ms))<=15000&&std::isfinite(id(lux).state)?id(lux).state:-1.0f,
+        std::isfinite(id(lite_rssi).state)?id(lite_rssi).state:0.0f,
+        (int)id(lite_auto).state,(int)id(lite_use_lux).state,(int)id(lite_hook).state,
+        (int)id(lite_local_mask).state,(int)id(lite_remote_mask).state,(int)id(lite_entry).state,(int)id(lite_hold).state,
+        (int)id(lite_confirm).state,(int)id(lite_grace).state,(int)id(lite_lux_limit).state,(int)id(lite_delay).state,
+        (int)id(lite_remote_delay).state,(int)id(lite_remote_lux).state,(int)id(hook_status),(int)id(hook_ack),fresh?(int)r.active:0);
+      if(n<0||n>=(int)sizeof(buf))return {};
+      // Fixed-width hex energies avoid exceeding HA's 255-character text-state limit.
+      if(n+66>=(int)sizeof(buf))return {};
+      buf[n++]=',';
+      for(int g=0;g<16;++g){int w=snprintf(buf+n,sizeof(buf)-n,"%04x",(unsigned)(fresh?r.energy[g]:0));if(w!=4)return {};n+=4;}
+      int w=snprintf(buf+n,sizeof(buf)-n,",%d,%lu,%d,%d,%d,%lu,%lu,%lu,",
+        std::isfinite(id(lite_source).state)?(int)id(lite_source).state:0,(unsigned long)plite::profile_hash(id(lite_profile_data)),fresh?(int)r.low:0,
+        (int)id(lite_micro).state,fresh?(int)r.micro_active:0,
+        (unsigned long)(fresh?uint32_t(now-r.last):9999),
+        (unsigned long)(fresh?r.grace_remaining(now,(uint16_t)id(lite_local_mask).state):0),
+        (unsigned long)(id(lite_auto).state?plite::local().remaining(now,(uint32_t)(1000*id(lite_delay).state)):0));
+      if(w<0||w>=(int)sizeof(buf)-n)return {};n+=w;
+      if(n+16>=(int)sizeof(buf))return {};
+      for(int g=0;g<16;++g)buf[n++]=char('0'+(fresh?r.evidence(g):0));buf[n]=0;
+      const uint16_t pending=fresh?(uint16_t)(r.pending & r.mask_old):0;
+      const uint16_t local_pending=pending & (uint16_t)id(lite_local_mask).state;
+      uint32_t first_remaining=r.c_old;
+      for(int g=0;g<16;++g)if(local_pending&(1u<<g)){
+        const uint32_t elapsed=now-r.since[g];
+        const uint32_t rem=elapsed>=r.c_old?0:r.c_old-elapsed;
+        if(rem<first_remaining)first_remaining=rem;
+      }
+      w=snprintf(buf+n,sizeof(buf)-n,",%u,%lu",(unsigned)pending,(unsigned long)(local_pending?first_remaining:0));
+      if(w<0||w>=(int)sizeof(buf)-n)return {};
+      return {std::string(buf)};
+
+button:
+  - platform: restart
+    name: "Lite Restart"
+  - platform: safe_mode
+    name: "Lite Service OTA"
+  - platform: template
+    name: "Lite Webhook Retry"
+    on_press:
+      - lambda: 'id(hook_tries)=0;id(hook_ack)=-1;id(hook_target)=-1;'
+
+script:
+  - id: lite_send
+    mode: single
+    parameters:
+      target: string
+      wanted: int
+    then:
+      - http_request.get:
+          url: !lambda 'return target;'
+          on_response:
+            then:
+              - lambda: |-
+                  id(hook_status)=response->status_code;
+                  if(response->status_code>=200&&response->status_code<300)id(hook_ack)=wanted;
+          on_error:
+            then:
+              - lambda: 'id(hook_status)=-1;'
+
+interval:
+  - interval: 100ms
+    then:
+      - lambda: |-
+          const uint32_t now=millis();auto &r=plite::radar();
+          const bool fresh=r.fresh(now)&&id(radar_mode).current_option()=="Normal";
+          if(!fresh){if(r.seen||id(radar_mode).current_option()!="Normal")r.invalidate();}else r.tick(now);
+          if(!std::isfinite(id(lite_local_mask).state)||!std::isfinite(id(lite_remote_mask).state)||
+            !std::isfinite(id(lite_confirm).state)||!std::isfinite(id(lite_grace).state)||
+            !std::isfinite(id(lite_delay).state)||!std::isfinite(id(lite_remote_delay).state)||
+            !std::isfinite(id(lite_lux_limit).state)||!std::isfinite(id(lite_remote_lux).state))return;
+          const bool zone_present=fresh&&(r.active&(uint16_t)id(lite_local_mask).state);
+          const int source_mode=std::isfinite(id(lite_source).state)?(int)id(lite_source).state:0;
+          const bool local_present=plite::source().step(now,fresh,source_mode,zone_present,
+            r.uart_present,id(lite_ot2).has_state()&&id(lite_ot2).state,
+            (uint32_t)id(lite_confirm).state,(uint32_t)(1000*id(lite_grace).state));
+          const bool remote_present=fresh&&(r.active&(uint16_t)id(lite_remote_mask).state);
+          static bool ever_fresh=false;
+          if(fresh)ever_fresh=true;
+          if(!id(lite_presence).has_state()||id(lite_presence).state!=local_present)id(lite_presence).publish_state(local_present);
+          const bool lv=id(lux_valid)&&uint32_t(now-id(last_lux_ms))<=15000&&std::isfinite(id(lux).state);
+          const bool dark=!id(lite_use_lux).state||(lv&&id(lux).state<id(lite_lux_limit).state);
+          if(id(lite_auto).state){
+            auto &o=plite::local();o.desired=id(lite_relay).state;
+            const bool want=o.step(now,fresh,local_present,dark,(uint32_t)(id(lite_delay).state*1000));
+            if(want!=id(lite_relay).state){if(want)id(lite_relay).turn_on();else id(lite_relay).turn_off();}
+          } else plite::local()=plite::Output{};
+          // No webhook while disabled; disabling does not command the remote load.
+          if(!id(lite_hook).state){plite::remote()=plite::Output{};return;}
+          if(!ever_fresh)return;
+          const bool rd=id(lite_remote_lux).state<0||(lv&&id(lux).state<id(lite_remote_lux).state);
+          const int want=plite::remote().step(now,fresh,remote_present,rd,(uint32_t)(id(lite_remote_delay).state*1000))?1:0;
+          if(want!=id(hook_target)){id(hook_target)=want;id(hook_tries)=0;}
+          if(id(hook_ack)==want||id(hook_tries)>=3||id(lite_send).is_running()||!esphome::network::is_connected())return;
+          const auto &on=id(lite_on_url).state;const auto &off=id(lite_off_url).state;
+          if(!plite::local_url(on)||!plite::local_url(off)){id(hook_status)=-2;return;}
+          if(id(hook_tries)>0&&uint32_t(now-id(hook_last_attempt))<10000)return;
+          id(hook_last_attempt)=now;id(hook_tries)++;id(hook_status)=0;id(hook_ack)=-1;
+          id(lite_send).execute(want?on:off,want);

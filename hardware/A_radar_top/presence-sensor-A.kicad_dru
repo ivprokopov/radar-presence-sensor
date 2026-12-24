@@ -1,0 +1,15 @@
+(version 1)
+# Rev G: low-voltage copper 0.5 mm track / 0.5 mm gap (net class Default); 230 V nets: net class Mains.
+# 230 V against every low-voltage net: >= 5 mm (reinforced insulation, 250 V, pollution degree 2, material group IIIb).
+(rule "mains_to_low_voltage"
+  (condition "A.NetClass == 'Mains' && B.NetClass != 'Mains'")
+  (constraint clearance (min 5mm)))
+# Different 230 V nets (L - N, L - L'): functional insulation; the terminal blocks themselves have 2.48 mm.
+(rule "mains_to_mains"
+  (condition "A.NetClass == 'Mains' && B.NetClass == 'Mains'")
+  (constraint clearance (min 2.4mm)))
+# Inside the Finder 36.11 the pin geometry itself gives 3.65 mm between COM (11) and the coil pins (Finder: basic
+# insulation coil - contacts); only copper inside K1's own area may use it.
+(rule "relay_coil_to_contacts"
+  (condition "A.NetClass == 'Mains' && B.NetClass != 'Mains' && A.insideCourtyard('K1') && B.insideCourtyard('K1')")
+  (constraint clearance (min 3.6mm)))

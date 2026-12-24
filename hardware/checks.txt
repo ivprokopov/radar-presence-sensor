@@ -1,0 +1,55 @@
+rev G – проверки, 2026-11-23
+
+### KiCad DRC (KiCad 7.0.11, правила от presence-sensor-A.kicad_dru)
+** Found 14 DRC violations **
+** Found 0 unconnected pads **
+** Found 0 Footprint errors **
+(всичките 14 са предупреждения за конфигурацията на библиотеките в средата за генериране: lib_footprint_issues/mismatch; нарушения по мед, хлабини и куртии: 0)
+
+### Независим одит (scripts/clrG.py, точна геометрия)
+== minimum gaps 
+   230 V - 230 V            2.48 mm   (F.Cu N:J1.1 <-> L_IN:J1.2)
+   230 V - LV               6.16 mm   (B.Cu L_IN:K1.11 <-> +5V_PSU:trk(26.2,22.4)-(8.5,22.4))
+   230 V - LV inside K1     3.65 mm   (F.Cu L_IN:K1.11 <-> +5V_PSU:K1.A1)
+   LV - LV                  0.54 mm   (F.Cu +5V_PS1:PS1.3 <-> GND:PS1.4)
+== LV gaps below 1.0 mm (all >= 0.5 mm limit; listed for information)
+   0.54 mm  B.Cu +5V_PS1:PS1.3 <-> GND:PS1.4
+   0.57 mm  B.Cu RLY_B:R3.1 <-> +5V_PSU:trk(27.9,26.0)-(39.6,26.0)
+   0.60 mm  B.Cu +3V3_MCU:J3.1 <-> GND:J3.2
+   0.74 mm  B.Cu +3V3_MCU:U1.3V3 <-> GND:U1.GND
+   0.75 mm  B.Cu GND:J2.2 <-> RAD_TX:J2.3
+   0.83 mm  F.Cu RLY_B:R3.1 <-> GND:trk(39.0,14.1)-(39.0,30.0)
+   0.85 mm  F.Cu U1.D0:U1.D0 <-> RAD_OUT:trk(23.7,4.4)-(29.5,4.4)
+   0.90 mm  B.Cu +5V_PSU:C1.1 <-> GND:C1.2
+== copper - board edge min 1.10 mm (trk(21.7,53.7)-(21.7,58.4));  board 63.5 x 60.0 mm
+== copper - M3 hole edge min 2.50 mm (H4 <-> trk(54.4,51.4)-(61.2,51.4))
+== track widths (mm: count): {0.5: 71, 1.0: 7, 2.0: 10} | vias: 0
+== ring rule (pad >= 1.8 x drill): OK, all pads and vias
+== connectivity
+   +3V3_MCU   connected  pads: 4
+   +5V_PS1    connected  pads: 2
+   +5V_PSU    connected  pads: 7
+   GND        connected  pads: 11
+   L_F        connected  pads: 2
+   L_IN       connected  pads: 3
+   L_SW       connected  pads: 2
+   N          connected  pads: 3
+   RAD_OUT    connected  pads: 3
+   RAD_RX     connected  pads: 2
+   RAD_TX     connected  pads: 2
+   RELAY      connected  pads: 2
+   RLY_B      connected  pads: 3
+   RLY_C      connected  pads: 3
+   SCL        connected  pads: 2
+   SDA        connected  pads: 2
+NO VIOLATIONS
+
+### 230 V – НН, проекция през платката (scripts/xlayer.py, без собствените изводи на K1)
+min 230V-LV, any layers (excl. K1 own pins): (4.750000000000001, 'L_IN', 'B.Cu', 'RLY_C', 'F.Cu')
+(4,75 mm е пистата A2 -> D2 вътре в K1, срещу L_IN в средата на релето – геометрията COM–бобина, правило 3,6 mm; извън K1 >= 6,16 mm)
+
+### Нетлист: rev G платка <-> rev F платка (rev F е сверена със схемата: 0 разлики)
+59 извода, 22 компонента, разлики в мрежите/корпусите: 0. Схемата е същата като rev F (сменени са само ревизията и бележка 10).
+
+### Gerber <-> платка
+Писти: 88 сегмента в платката = 43 (F.Cu) + 45 (B.Cu) в Gerber. Отвори: 63 PTH + 4 NPTH, всички на място.

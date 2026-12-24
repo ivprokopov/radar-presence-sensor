@@ -1,0 +1,10 @@
+secrets.yaml
+.esphome/
+__pycache__/
+*.pyc
+*.kicad_prl
+*-backups/
+.citecheck_cache.json
+*_report.html
+*_claims.json
+bench/results/
